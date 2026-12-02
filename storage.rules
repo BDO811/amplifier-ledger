@@ -6,7 +6,7 @@ service firebase.storage {
     match /proposals/{rest=**} {
       allow read: if request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['amit@amplifierhealth.com', 'mehta@helix.harvard7.net'];
+        && request.auth.token.email in ['amit@amplifierhealth.com', 'mehta@helix.harvard7.net', 'troy@amplifierhealth.com'];
       allow write: if false;   // only the sync service account (it bypasses rules) uploads
     }
     match /{all=**} { allow read, write: if false; }
